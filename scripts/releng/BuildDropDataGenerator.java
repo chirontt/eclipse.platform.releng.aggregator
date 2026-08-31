@@ -1,6 +1,6 @@
 
 /*******************************************************************************
- *  Copyright (c) 2025, 2026 Hannes Wellmann and others.
+ *  Copyright (c) 2025, 2027 Hannes Wellmann and others.
  *
  *  This program and the accompanying materials
  *  are made available under the terms of the Eclipse Public License 2.0
@@ -11,6 +11,7 @@
  *
  *  Contributors:
  *     Hannes Wellmann - initial API and implementation
+ *     Tue Ton - support for FreeBSD
  *******************************************************************************/
 
 import static java.util.function.Predicate.not;
@@ -212,6 +213,8 @@ final Comparator<String> BY_OS_ARCH_FILE_NAME = Comparator.comparing((String fil
 		return 2;
 	} else if (OS.isMacOSArtifact(filename)) {
 		return 3;
+	} else if (OS.isFreeBSDArtifact(filename)) {
+		return 4;
 	}
 	return 100;
 }).thenComparing(Comparator.comparing(filename -> { // then sort by arch

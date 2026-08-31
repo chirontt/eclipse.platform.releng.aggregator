@@ -1,5 +1,5 @@
 /*******************************************************************************
- *  Copyright (c) 2000, 2026 IBM Corporation and others.
+ *  Copyright (c) 2000, 2027 IBM Corporation and others.
  *
  *  This program and the accompanying materials
  *  are made available under the terms of the Eclipse Public License 2.0
@@ -12,6 +12,7 @@
  *     IBM Corporation - initial API and implementation
  *     Hannes Wellmann - Convert to plain Java scripts
  *     Hannes Wellmann - split TestResultsGenerator and CompilerSummaryGenerator
+ *     Tue Ton - support for FreeBSD
  *******************************************************************************/
 
 import static utilities.XmlProcessorFactoryRelEng.elements;
@@ -259,6 +260,7 @@ public class TestResultsGenerator {
 		case "linux" -> "gtk";
 		case "macosx" -> "cocoa";
 		case "win32" -> "win32";
+		case "freebsd" -> "gtk";
 		default -> throw new IllegalArgumentException("Unsupported OS: " + os);
 		};
 		return config + "_" + os + "." + ws + "." + arch + "_" + javaVersion;
